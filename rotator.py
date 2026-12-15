@@ -1,5 +1,4 @@
 import time
-import json
 from db import get_connection, init_db
 
 def get_or_create_category(conn, name: str) -> int:
@@ -84,8 +83,8 @@ def run_rotator(interval: int = 10):
         while True:
             count = process_rotation()
             if count > 0:
-                print(f"[Rotator] Archived and purged from buffer: {count} records")            
-                time.sleep(interval)
+                print(f"[Rotator] Archived and purged from buffer: {count} records")
+            time.sleep(interval)
     except KeyboardInterrupt:
         print("\n[Rotator] exit.")
 

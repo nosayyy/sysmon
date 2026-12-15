@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local database and SQLite sidecars
+sysmon.db
+sysmon.db-shm
+sysmon.db-wal
+sysmon.db-journal
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
