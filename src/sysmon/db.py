@@ -1,7 +1,7 @@
-import os
 import sqlite3
+from pathlib import Path
 
-DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sysmon.db")
+DB_PATH = str(Path(__file__).resolve().parent.parent.parent / "sysmon.db")
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS raw_metrics (
     id INTEGER PRIMARY KEY AUTOINCREMENT,

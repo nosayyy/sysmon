@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sysmon"
+version = "0.1.0"
+description = "Lightweight Linux system metrics monitor"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [{ name = "nosayyy" }]
+keywords = ["linux", "monitoring", "metrics", "sqlite", "cli"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: POSIX :: Linux",
+]
+
+[project.scripts]
+sysmon = "sysmon.cli:main"
+sysmon-collector = "sysmon.collector:run_collector"
+sysmon-rotator = "sysmon.rotator:run_rotator"
+
+[tool.setuptools.packages.find]
+where = ["src"]

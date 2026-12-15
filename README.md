@@ -1,52 +1,120 @@
-# sysmon
+<h1 align="center">sysmon</h1>
 
-Небольшой консольный монитор системных метрик Linux: температура датчиков,
-частота CPU и состояние оперативной памяти сохраняются в локальную SQLite-базу
-и доступны через простой ASCII-интерфейс.
+<p align="center">
+  <strong>Lightweight Linux system monitoring in the console</strong>
+</p>
 
-## Возможности
+<p align="center">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3.9+-3776ab"/>
+  <img alt="SQLite" src="https://img.shields.io/badge/SQLite-Local-4c7e9b"/>
+  <img alt="License" src="https://img.shields.io/badge/license-MIT-green"/>
+</p>
 
-- Сбор данных из `/proc/meminfo` и `/sys/class/hwmon`
-- Сбор частоты активных ядер CPU из `/sys/devices/system/cpu`
-- Архивация сырых показаний в SQLite
-- ASCII-график метрики за выбранный интервал
-- Журнал предупреждений о перегреве и нехватке доступной памяти
+---
 
-## Требования
+## About
+
+Sysmon collects Linux system metrics and stores them in a local SQLite database.
+It reads memory information from `/proc/meminfo`, CPU frequencies from
+`/sys/devices/system/cpu`, and sensor temperatures from `/sys/class/hwmon`.
+
+The CLI can list collected series, render ASCII graphs for a metric, and show
+high-temperature or low-memory anomalies.
+
+## Features
+
+- Collects memory, CPU-frequency, and thermal metrics
+- Archives raw measurements in SQLite
+- Displays metrics as ASCII sparklines
+- Reports temperature and memory warnings
+- Uses only the Python standard library
+- Stores `sysmon.db` in the project root
+
+## Requirements
 
 - Linux
-- Python 3.9+
-- Внешние зависимости не используются
+- Python 3.9 or newer
 
-## Запуск
-
-Запустите процессы в отдельных терминалах из каталога проекта:
+## Build from source
 
 ```bash
-python3 collector.py
-python3 rotator.py
-python3 cli.py list
+git clone https://github.com/nosayyy/sysmon.git
+cd sysmon
+
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -e .
 ```
 
-По умолчанию база данных создаётся в файле `sysmon.db` рядом с исходными
-файлами проекта.
+## Usage
 
-### Просмотр метрик
+Start the collector and rotator in separate terminals:
 
 ```bash
-python3 cli.py list
-python3 cli.py graph <ID>
-python3 cli.py graph <ID> --minutes 60
-python3 cli.py alerts
+sysmon-collector
+sysmon-rotator
 ```
 
-Collector читает метрики каждые 2 секунды. Rotator переносит накопленные
-показания из буфера в архив каждые 10 секунд. Оба процесса можно остановить
-через `Ctrl+C`.
+The collector reads metrics every 2 seconds. The rotator processes the raw
+buffer every 10 seconds and looks for anomalies. Stop either process with
+`Ctrl+C`.
 
-## Структура проекта
+List available metrics:
 
-- `collector.py` — периодический сбор метрик
-- `rotator.py` — обработка буфера и поиск аномалий
-- `db.py` — схема и подключение к SQLite
-- `cli.py` — консольные команды для просмотра данных
+```bash
+sysmon list
+```
+
+Render a metric graph:
+
+```bash
+sysmon graph <ID>
+sysmon graph <ID> --minutes 60
+```
+
+Show recent anomalies:
+
+```bash
+sysmon alerts
+```
+
+Example graph output:
+
+```text
+[memory] memavailable {} (last 15 min)
+Min: 2048.0 MB | Max: 4096.0 MB | Last: 3072.0 MB
+Graph: [▃▄▅▄▆▇]
+```
+
+## Testing
+
+Initialize the database and run a CLI smoke test:
+
+```bash
+python -m sysmon.db
+python -m sysmon.cli list
+python -m compileall -q src
+```
+
+## Project structure
+
+```text
+.
+├── pyproject.toml
+├── LICENSE.md
+├── README.md
+├── src
+│   └── sysmon
+│       ├── __init__.py — package metadata
+│       ├── cli.py      — argument parsing and terminal output
+│       ├── collector.py — background metric collection
+│       ├── db.py       — SQLite schema and connection
+│       └── rotator.py  — archive processing and anomalies
+└── sysmon.db           — local runtime database
+```
+
+## License
+
+Sysmon is distributed under the MIT License.
+See [LICENSE.md](LICENSE.md) for details.

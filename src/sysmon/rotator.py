@@ -1,5 +1,9 @@
 import time
-from db import get_connection, init_db
+
+try:
+    from .db import get_connection, init_db
+except ImportError:
+    from db import get_connection, init_db
 
 def get_or_create_category(conn, name: str) -> int:
     conn.execute("INSERT OR IGNORE INTO categories (name) VALUES (?)", (name,))

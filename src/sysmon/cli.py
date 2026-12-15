@@ -1,7 +1,11 @@
 import argparse
 import time
 from datetime import datetime
-from db import get_connection, init_db
+
+try:
+    from .db import get_connection, init_db
+except ImportError:
+    from db import get_connection, init_db
 
 SPARK_CHARS = " ▂▃▄▅▆▇█"
 

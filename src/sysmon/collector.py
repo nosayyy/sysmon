@@ -2,7 +2,11 @@ import os
 import glob
 import json
 import time
-from db import get_connection, init_db
+
+try:
+    from .db import get_connection, init_db
+except ImportError:
+    from db import get_connection, init_db
 
 def collect_memory(ts: int) -> list:
     metrics = []
