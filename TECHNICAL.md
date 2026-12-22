@@ -1,7 +1,7 @@
 # Technical documentation
 
 ## Purpose
-
+ 
 `sysmon` is a local console monitor for Linux systems. It collects readings
 from the Linux filesystem, stores raw values in SQLite, converts them into
 typed series, and creates an anomaly log.
