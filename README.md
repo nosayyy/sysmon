@@ -9,7 +9,7 @@
   <img alt="SQLite" src="https://img.shields.io/badge/SQLite-Local-4c7e9b"/>
   <img alt="License" src="https://img.shields.io/badge/license-MIT-green"/>
 </p>
-
+ 
 ---
 
 ## About
