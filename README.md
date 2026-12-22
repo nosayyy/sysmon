@@ -114,6 +114,11 @@ python -m compileall -q src
 └── sysmon.db           — local runtime database
 ```
 
+## Technical documentation
+
+See [TECHNICAL.md](TECHNICAL.md) for the architecture, data model, metric
+processing pipeline, operational behavior, and extension points.
+
 ## License
 
 Sysmon is distributed under the MIT License.
